@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0f2a;
+  --foreground: #e8e4d9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+
+/* Stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+
+@keyframes twinkle-slow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.6); }
+}
+
+@keyframes float-moon {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(251, 207, 232, 0.2), 0 0 40px rgba(167, 139, 250, 0.1); }
+  50% { box-shadow: 0 0 30px rgba(251, 207, 232, 0.35), 0 0 60px rgba(167, 139, 250, 0.2); }
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+}
+
+.star-twinkle { animation: twinkle ease-in-out infinite; }
+.star-twinkle-slow { animation: twinkle-slow ease-in-out infinite; }
+
+.moon-float { animation: float-moon 4s ease-in-out infinite; }
+
+.story-card {
+  animation: fadeInUp 0.6s ease-out forwards, glow-pulse 3s ease-in-out infinite;
+}
+
+.title-shimmer {
+  background: linear-gradient(90deg, #c4b5fd, #f9a8d4, #fde68a, #c4b5fd);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.generate-btn {
+  background: linear-gradient(135deg, #4338ca, #7c3aed, #9333ea);
+  transition: all 0.3s ease;
+}
+
+.generate-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5b50d4, #8b5cf6, #a855f7);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.45);
+}
+
+.generate-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.input-field {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(196, 181, 253, 0.25);
+  color: #e8e4d9;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: rgba(196, 181, 253, 0.6);
+  box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.1);
+}
+
+.input-field::placeholder {
+  color: rgba(232, 228, 217, 0.35);
+}
+
+.theme-btn {
+  border: 1px solid rgba(196, 181, 253, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: #c4b5fd;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  border-color: rgba(196, 181, 253, 0.6);
+  background: rgba(196, 181, 253, 0.1);
+}
+
+.theme-btn.selected {
+  border-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.2);
+  color: #f0ebff;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.3);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(196, 181, 253, 0.15);
+  backdrop-filter: blur(12px);
+}
+
+.story-text {
+  line-height: 1.9;
+  color: #f0ece3;
+  font-size: 1.05rem;
+  white-space: pre-wrap;
+}
